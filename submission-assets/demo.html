@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MossKeep Demo</title>
+    <style>
+      :root {
+        --bg: #070b12;
+        --panel: #0e1624;
+        --line: #1e2a3d;
+        --text: #e8eef8;
+        --muted: #8fa3bf;
+        --accent: #3dd68c;
+        --warn: #f5c542;
+        --blue: #5b9dff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--text);
+        font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+        background:
+          radial-gradient(900px 500px at 10% -10%, #123028 0%, transparent 55%),
+          radial-gradient(800px 480px at 90% 0%, #132040 0%, transparent 50%),
+          var(--bg);
+      }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 36px 28px 80px; }
+      .brand {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 14px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: 42px;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+      .sub { color: var(--muted); font-size: 18px; max-width: 46rem; margin-bottom: 28px; }
+      .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; }
+      @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+      .card {
+        background: color-mix(in srgb, var(--panel) 92%, black);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px;
+      }
+      .card h2 { margin: 0 0 12px; font-size: 15px; color: var(--muted); font-weight: 600; }
+      .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+      .steps li {
+        display: flex; gap: 12px; align-items: flex-start;
+        padding: 10px 12px; border-radius: 10px; border: 1px solid transparent;
+      }
+      .steps li.on { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: #102419; }
+      .dot {
+        width: 22px; height: 22px; border-radius: 999px; flex: 0 0 auto;
+        display: grid; place-items: center; font-size: 12px; font-weight: 700;
+        background: #182338; color: var(--muted);
+      }
+      .steps li.on .dot { background: var(--accent); color: #04140c; }
+      .term {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 13px; line-height: 1.55;
+        background: #05080f; border: 1px solid var(--line); border-radius: 12px;
+        padding: 14px 16px; min-height: 340px; white-space: pre-wrap;
+        color: #cfe0f5; overflow: hidden;
+      }
+      .term .ok { color: var(--accent); }
+      .term .cmd { color: var(--blue); }
+      .term .muted { color: var(--muted); }
+      .term .warn { color: var(--warn); }
+      .meta { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+      .chip {
+        border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
+        font-size: 12px; color: var(--muted);
+      }
+      .chip strong { color: var(--text); font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="brand">MossKeep × KeeperHub</div>
+      <h1>Last-mile onchain agent</h1>
+      <p class="sub">
+        Decide under local policy. Simulate first. Execute only through KeeperHub —
+        no private keys in the agent.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h2>Last-mile loop</h2>
+          <ol class="steps" id="steps">
+            <li data-step="0"><span class="dot">1</span><div><strong>Plan</strong><div class="muted">Self-transfer on Base Sepolia</div></div></li>
+            <li data-step="1"><span class="dot">2</span><div><strong>Policy</strong><div class="muted">MAX_NATIVE_TRANSFER gate</div></div></li>
+            <li data-step="2"><span class="dot">3</span><div><strong>Simulate</strong><div class="muted">KeeperHub simulate:true</div></div></li>
+            <li data-step="3"><span class="dot">4</span><div><strong>Broadcast</strong><div class="muted">Stable Idempotency-Key</div></div></li>
+            <li data-step="4"><span class="dot">5</span><div><strong>Receipt</strong><div class="muted">Explorer proof</div></div></li>
+          </ol>
+          <div class="meta">
+            <div class="chip">Chain <strong>Base Sepolia 84532</strong></div>
+            <div class="chip">Wallet <strong>0xA315…4F5d</strong></div>
+            <div class="chip">Hackathon <strong>Agents Onchain</strong></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>CLI</h2>
+          <div class="term" id="term"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const lines = [
+        { t: 0, html: '<span class="cmd">$ npm run status</span>' },
+        { t: 400, html: '<span class="muted">wallet: 0xA3157FFc…4F5d</span>' },
+        { t: 700, html: '<span class="muted">defaultChainId: 84532 (Base Sepolia)</span>' },
+        { t: 1000, html: '<span class="muted">maxNativeTransfer: 0.01</span>' },
+        { t: 1600, step: 0, html: '<span class="cmd">$ npm run demo</span>' },
+        { t: 2100, step: 1, html: '<span class="ok">→ policy check</span> amount 0.00005 within cap' },
+        { t: 2800, step: 2, html: '<span class="ok">→ KeeperHub simulate</span> success=true wouldRevert=false' },
+        { t: 3600, step: 3, html: '<span class="ok">→ KeeperHub broadcast</span> executionId=ocnfxehxdjcr4evwhk2rn' },
+        { t: 4500, step: 4, html: '<span class="ok">✓ completed</span>' },
+        { t: 5000, html: 'tx 0xad3061ead2b0f37e02f6c13aa653ec602565b9a2797e3f96fcd2346486d8fdda' },
+        { t: 5600, html: '<span class="warn">Onchain proof → sepolia.basescan.org</span>' },
+      ];
+      const term = document.getElementById("term");
+      const steps = [...document.querySelectorAll("#steps li")];
+      let buf = "";
+      for (const row of lines) {
+        setTimeout(() => {
+          buf += row.html + "\n";
+          term.innerHTML = buf;
+          if (row.step !== undefined) {
+            steps.forEach((el) => el.classList.toggle("on", Number(el.dataset.step) <= row.step));
+          }
+        }, row.t);
+      }
+    </script>
+  </body>
+</html>

@@ -10,7 +10,12 @@
     "transfer": "tsx src/cli.ts transfer",
     "typecheck": "tsc --noEmit"
   },
-  "keywords": ["keeperhub", "agent", "onchain", "mcp"],
+  "keywords": [
+    "keeperhub",
+    "agent",
+    "onchain",
+    "mcp"
+  ],
   "license": "MIT",
   "dependencies": {
     "dotenv": "^17.4.2",
@@ -18,6 +23,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.2.0",
+    "playwright": "^1.62.1",
     "tsx": "^4.23.12",
     "typescript": "^5.9.3"
   }

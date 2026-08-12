@@ -33,7 +33,7 @@ Without KeeperHub there is no last mile: MossKeep never holds keys. Signing, gas
 ## Demo checklist
 
 - [x] Public GitHub repo + README  
-- [ ] Demo video (agent status → demo → explorer tx)  
+- [x] Demo video (agent status → demo → explorer tx)  
 - [x] Transaction link executed via KeeperHub  
 - [x] Onboarding teardown for bounty (`ONBOARDING.md`)  
 
@@ -52,7 +52,8 @@ npm run transfer -- <to> <amount> [chainId]
 ## Links
 
 - GitHub: https://github.com/huolongluo/mosskeep
-- Demo video: _(record next)_
+- Demo video (GitHub): https://github.com/huolongluo/mosskeep/raw/main/submission-assets/mosskeep-demo.mp4
+- Demo video (YouTube): _(upload then paste)_
 - Onchain tx: https://sepolia.basescan.org/tx/0xad3061ead2b0f37e02f6c13aa653ec602565b9a2797e3f96fcd2346486d8fdda
 - Execution ID: `ocnfxehxdjcr4evwhk2rn`
 - Org wallet: `0xA3157FFcBA658eEdA7b6fcFca13B559a30f64F5d`
