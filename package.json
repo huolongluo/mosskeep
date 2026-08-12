@@ -1,0 +1,24 @@
+{
+  "name": "mosskeep",
+  "version": "1.0.0",
+  "description": "Policy-gated last-mile onchain agent that executes through KeeperHub.",
+  "type": "module",
+  "scripts": {
+    "agent": "tsx src/cli.ts",
+    "status": "tsx src/cli.ts status",
+    "demo": "tsx src/cli.ts demo",
+    "transfer": "tsx src/cli.ts transfer",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["keeperhub", "agent", "onchain", "mcp"],
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "viem": "^2.33.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "tsx": "^4.23.12",
+    "typescript": "^5.9.3"
+  }
+}

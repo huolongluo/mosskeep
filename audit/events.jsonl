@@ -1,0 +1,8 @@
+{"ts":"2026-08-12T10:24:29.609Z","type":"plan","plan":{"kind":"transfer","chainId":84532,"recipientAddress":"0xA3157FFcBA658eEdA7b6fcFca13B559a30f64F5d","amount":"0.0001","reason":"mosskeep demo self-transfer via KeeperHub"}}
+{"ts":"2026-08-12T10:24:29.611Z","type":"policy","ok":true}
+{"ts":"2026-08-12T10:32:47.155Z","type":"plan","plan":{"kind":"transfer","chainId":84532,"recipientAddress":"0xA3157FFcBA658eEdA7b6fcFca13B559a30f64F5d","amount":"0.00005","reason":"mosskeep demo self-transfer via KeeperHub"}}
+{"ts":"2026-08-12T10:32:47.156Z","type":"policy","ok":true}
+{"ts":"2026-08-12T10:32:47.686Z","type":"simulate","simulation":{"success":true,"status":"simulated","from":"0xa3157ffcba658eeda7b6fcfca13b559a30f64f5d","to":"0xA3157FFcBA658eEdA7b6fcFca13B559a30f64F5d","value":"50000000000000","gasEstimate":"21000","simulatedReturnValue":null,"wouldRevert":false}}
+{"ts":"2026-08-12T10:32:47.687Z","type":"broadcast_start","taskId":"mosskeep-92943e3e-a177-48d6-b0ba-5e2864ce2520","idempotencyKey":"18788c70ae8e32e5667906beb864cb452c5a21ffb6605efb1482cbe169360c92"}
+{"ts":"2026-08-12T10:32:50.732Z","type":"broadcast_accepted","accepted":{"executionId":"ocnfxehxdjcr4evwhk2rn","status":"completed","transactionHash":"0xad3061ead2b0f37e02f6c13aa653ec602565b9a2797e3f96fcd2346486d8fdda","transactionLink":"https://sepolia.basescan.org/tx/0xad3061ead2b0f37e02f6c13aa653ec602565b9a2797e3f96fcd2346486d8fdda"}}
+{"ts":"2026-08-12T10:32:50.733Z","type":"broadcast_final","final":{"executionId":"ocnfxehxdjcr4evwhk2rn","status":"completed","transactionHash":"0xad3061ead2b0f37e02f6c13aa653ec602565b9a2797e3f96fcd2346486d8fdda","transactionLink":"https://sepolia.basescan.org/tx/0xad3061ead2b0f37e02f6c13aa653ec602565b9a2797e3f96fcd2346486d8fdda"}}
