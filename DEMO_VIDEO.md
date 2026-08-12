@@ -55,6 +55,6 @@ cd submission-assets && node record-demo.mjs
 
 ## 已发布链接
 
+- YouTube：https://youtu.be/wsSvAFF-BV8
 - 本地：`submission-assets/mosskeep-demo.mp4` / `.webm`（约 44s）
 - GitHub raw：https://github.com/huolongluo/mosskeep/raw/main/submission-assets/mosskeep-demo.mp4
-- YouTube：_(upload then paste — DoraHacks 更稳用 YouTube)_
