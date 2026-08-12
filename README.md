@@ -4,6 +4,9 @@ Policy-gated **last-mile** onchain agent. It decides under local policy, **simul
 
 Built for [KeeperHub — Agents Onchain Hackathon](https://dorahacks.io/hackathon/agents-onchain/detail).
 
+**Also competing for Best Onboarding UX Improvement ($1k, stackable):**  
+→ [ONBOARDING.md](./ONBOARDING.md) — zero → first KeeperHub tx checklist + friction teardown with proposed fixes + runnable starter.
+
 ## Why this wins the “last mile”
 
 Most agent demos stop at reasoning. MossKeep’s product is the handoff:
